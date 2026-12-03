@@ -173,36 +173,49 @@ def py25(m):
     return round(sum(r[3] for r in rows if all(x in r[1].upper() for x in m.split('|'))),2) or None
 G='Guia Paraguay Exporta 2022 (MRE/REDIEX)';SEM='Sem contato público encontrado'
 BUS='Buscar o RUC no site da DNIT (ruc.dnit.gov.py) e pedir apresentação à REDIEX'
+MQ='Lista oficial de maquila (MIC, 2024): res. '
 CT=[# fábrica, match, RUC, endereço, tel, email, site, produto, clientes BR, situação, fonte, próximo passo
-['Feiyan Textil S.A.','FEIYAN','—','Km 8,5 Acaray, Ciudad del Este (Alto Paraná)','+595 61 575 515','feiyantextil@hotmail.com','—','Cobertor (6301.40)','11+ clientes: Jolitex, Rhinos e outros','Aberta','Guia 2022','Ligar/e-mail; contato de 2022, confirmar'],
-['Soft Dreams S.A.','SOFT DREAMS','—','Km 8 Acaray, Ruta VII, Alto Paraná (maquila desde 2016)','—','—','—','Cobertor, lençol, banho','15+ clientes: Hiper Têxtil e outros','Aberta','La Nación (dez/2016)',BUS],
+['Feiyan Textil S.A.','FEIYAN','—','Km 8,5 Acaray, Ciudad del Este (Alto Paraná)','+595 61 575 515','feiyantextil@hotmail.com','—','Cobertor microfibra/flanela (6301.40); ~110 funcionários; tecido de Shaoxing (China)','11+ clientes: Jolitex, Rhinos, Seth Trade, Ciatex, Alpha Sul, Imperador','Aberta (maquila 21/2016)','Guia 2022; MIC (vídeo); ImportGenius','Ligar/e-mail; contato de 2022, confirmar. Administradora: Jimena Ramírez'],
+['Soft Dreams S.A.','SOFT DREAMS','—','Km 8 Acaray (Monday), Ruta VII, Ciudad del Este','+595 993 299 891 (Waze, não oficial)','—','—','Cobertor, lençol, banho','15+ clientes: Hiper Têxtil e outros','Aberta (maquila 48/2016)','Waze; La Nación (2016); Correo Comercial',"Ligar; confirmar telefone"],
+['Mandyju Paraguay S.A.','MANDYJU','—','Calle 6 Zona Granja, Km 7 Don Bosco, Ciudad del Este; loja Av. San Blas Km 4','+595 61 511 100 / +595 61 511 600 / +595 981 300 330 / +595 985 500 348','comercial@mandyju.com.py','mandyju.com.py (LinkedIn: mandyju-paraguay)','Toalha de algodão, fio, tecido, private label','Altomax e outros; exporta para Brasil, AR, UY, CL','Aberta','Site oficial; Revista Foco (jun/2026)','Contato direto. Diretor comercial: Jimmy Kim. Aliança com Kim\'s Towel; grupo Long Jiang'],
+["Kim's Towel S.A.C.I.",'KIM','—','Calle 15 esq. Santiago Leguizamón, Ñemby (Central)','+595 21 951 828; WhatsApp +595 976 339 775','info@kimstowel.com.py','kimstowel.com.py','Toalha 100% algodão paraguaio (linhas Premium, Frapeada, Eco Hogar)','Exporta desde 2019','Aberta','Site oficial; Guia 2022','Contato direto (mesmo grupo da Mandyju)'],
+['Divina Home S.A.','DIVINA','—','Av. Tte. Rojas Silva km 3,5 (B° Pablo Rojas) e Av. Monseñor Rodríguez km 5,5, Ciudad del Este','WhatsApp +595 994 152 104 / +595 993 283 613','—','Instagram/TikTok @divinahomepy','Lençol, toalha, edredom, cobertor, travesseiro, linha hotel','Vários','Aberta (maquila 26/2024)','CDE Hot (dez/2025)','WhatsApp. Marca também aparece em embarques da Texpar'],
+['Texpar S.A.','TEXPAR','80107600-5 (provável)','Encarnación (Itapúa)','—','—','texparsa.com (fora do ar em dez/2026)','Acolchoado, manta poliéster (marca Divina Home), travesseiro','Vários; também exporta para Argentina','Aberta (maquila 34/2019)','ImportGenius; NBD; Computrabajo','Tentar o site; ligar via DNIT'],
+['Valentin Textil S.A.','VALENTIN','—','Capiatá / Ciudad del Este','—','—','—','Cama, travesseiro (cap. 63 e 94)','Vários','Aberta (maquila 13/2024)','Lista maquila MIC','Buscar o RUC na DNIT e pedir apresentação à REDIEX'],
 ['Fernandez Vazquez Pablo Rafael','FERNANDEZ','—','Benjamin Constant e/ Colón y Montevideo, Asunción','+595 21 444 422','poolfernand@gmail.com','—','Cama/travesseiro (cap. 63 e 94)','Vários pequenos importadores','Aberta','Guia 2022','Ligar/e-mail; contato de 2022, confirmar'],
-["Kim's Towel S.A.C.I.",'KIM','—','Calle 15 nº 3629, Ñemby (Central)','+595 21 951 828 / +595 991 778 811','—','www.kimstowel.com','Toalha','—','Aberta','Guia 2022','Site e telefone'],
 ['Manufactura de Pilar S.A.','PILAR','—','Av. Rca. Argentina 2135 c/ Carios, Asunción; planta em Pilar (Ñeembucú)','+595 21 553 438 / +595 786 232 181 (planta)','—','www.pilar.com.py','Cama de algodão, toalha','Buddemeyer (quase confirmada)','Quase exclusiva','Guia 2022; ZoomInfo','Site e telefone'],
 ['Textil Toro Blanco S.A.I.C.','TORO BLANCO','—','Av. Rca. Argentina 2154, Asunción','+595 21 553 438 (mesmo da Manufactura de Pilar)','—','—','Têxtil (provável mesmo grupo da Pilar)','—','?','Guia 2022','Perguntar à Pilar'],
-['Cortinerías del Paraguay S.A.','CORTINER','—','Parque Mercosur Km 9,5, Ciudad del Este','+595 61 574 944','cortinerias@cortinerias.com','www.cortinerias.com','Cortinas (fora dos 10 NCMs)','—','?','Guia 2022','Só se a Focus quiser cortina'],
-['Salinas Textil Import-Export S.A.C.I.','SALINAS','—','Calle 2 e/ 4 y 5, Fracción Frontera 1, Pedro Juan Caballero','+595 336 273 453','salinas.textil@hotmail.com','—','Têxtil para o lar (aparece no relatório 2025)','—','?','Guia 2022','Ligar/e-mail; contato de 2022, confirmar'],
-['Hoahi S.A.','HOAHI','—','Alto Paraná (maquila desde 2013, ISO 9001)','—','—','hoahi.com.py','Cobertor, toalha; também meias/malha','Altomax (cobertor)','Exclusiva (Altomax)','ZoomInfo; abc.com.py','Site'],
-['Mandyju','MANDYJU','—','—','—','—','—','Toalha de algodão','Altomax e outros','Aberta',SEM,BUS],
-['Algotex','ALGOTEX','—','—','—','—','—','Toalha de algodão','Vários','Aberta',SEM,BUS],
-['Union Win S.A.','UNION','—','—','—','—','—','Toalha/cobertor','Vários','Aberta',SEM,BUS],
-['Divina Home','DIVINA','—','—','—','—','—','Cama, travesseiro (cap. 63 e 94)','Vários','Aberta',SEM,BUS],
-['Valentin','VALENTIN','—','—','—','—','—','Cama, travesseiro (cap. 63 e 94)','Vários','Aberta',SEM,BUS],
-['Texpar','TEXPAR','—','—','—','—','—','Travesseiro/enchimento (cap. 94)','Vários','Aberta',SEM,BUS],
-['New Matrix','NEW MATRIX','—','—','—','—','—','Cama/banho','Vários','Aberta',SEM,BUS],
-['Imperador','IMPERADOR','—','—','—','—','—','Cama/banho','Vários','Aberta',SEM,BUS],
+['Grupo Salinas / Salinas Textil S.A.C.I.','SALINAS','—','Calle 2 e/ 4 y 5, Fracción Frontera 1, Pedro Juan Caballero','+595 336 273 453','salinas.textil@hotmail.com','—','Têxtil para o lar (US$ 0,24 mi em 2025)','—','? (maquila 17/2017)','Guia 2022','Ligar/e-mail; contato de 2022, confirmar'],
+['Cortinerías del Paraguay S.A.','CORTINER','—','Parque Mercosur Km 9,5, Ciudad del Este','+595 61 574 944','cortinerias@cortinerias.com','www.cortinerias.com','Cortinas (fora dos 10 NCMs)','—','? (maquila 23/2008)','Guia 2022','Só se a Focus quiser cortina'],
+['Hoahi S.A.','HOAHI','—','Alto Paraná (maquila desde 2013, ISO 9001)','—','—','hoahi.com.py','Cobertor; também meias/malha','Altomax (cobertor)','Exclusiva (Altomax)','ZoomInfo; abc.com.py','Site'],
+['Algotex','ALGOTEX','—','—','—','—','—','Toalha de algodão','Vários','Aberta','Não está na lista de maquila nem na web','Buscar o RUC na DNIT; pode ser grafia de outra empresa'],
+['Union Win S.A.','UNION','—','—','—','—','—','Toalha/cobertor','Vários','Aberta','Não está na lista de maquila (há Union Business S.A. e Uniontex S.R.L.; vínculo não confirmado)','Buscar o RUC na DNIT'],
+['New Matrix S.A.','NEW MATRIX','—','—','—','—','—','Cama/banho','Vários','Aberta (maquila 12/2023)','Lista maquila MIC','Buscar o RUC na DNIT'],
+['Imperador','IMPERADOR','—','—','—','—','—','Cobertor','—','?','ImportGenius','Provavelmente não é fábrica: "Imperador" é marca nos embarques da Feiyan e nome de um importador brasileiro'],
+['Dreamy International S.A.','DREAMY','—','—','—','—','—','Cap. 63 e 94, ainda pequena (começou em 2023)','—','? (maquila 22/2023)','Lista maquila MIC','A investigar'],
 ['Industrias Delta','DELTA','80110785-7','Alto Paraná','—','—','—','Cobertor, toalha, cama','Grupo Corttex/Fatex','Exclusiva','Base PY; DNIT','Referência (não vende para terceiros)'],
-['Hogar Textil S.A.','HOGAR','80099641-0','Alto Paraná','—','—','—','Cama, toalha','Altenburg','Exclusiva','Panjiva; DNIT','Referência'],
-['Polaco','POLACO','—','—','—','—','—','Cama sintética estampada','AP Trade (e Arte e Cazza)','Exclusiva',SEM,'Referência'],
-['Casatex','CASATEX','—','—','—','—','—','Cama sintética, cobertor','Rhinos (quase exclusiva)','Quase exclusiva',SEM,BUS],
-['Alnitak (Karsten)','ALNITAK','—','Parque GICAL, Ruta PY02, Minga Guazú (inaugurada 26/mar/2026)','—','—','—','Toalha','Karsten','Exclusiva','americaretail; infonegocios','Referência (gerente industrial: Rodrigo Prade)'],
-['Realy','REALY','—','—','—','—','—','Cap. 94 (talvez móveis/colchão)','Solar Móveis (Panjiva)','?',SEM,'Confirmar o produto antes'],
-['REDIEX (agência oficial de exportação)','','—','Asunción','+595 21 616 3000','viviana.lima@rediex.gov.py','www.rediex.gov.py','Contato: Viviana Lima, Plataforma Textil y Confecciones','—','Institucional','Guia 2022','Pedir lista atualizada de fábricas de cama/mesa/banho e apresentações']]
+['Hogar Textil S.A.','HOGAR','80099641-0','Alto Paraná','—','—','—','Cama, toalha','Altenburg','Exclusiva (maquila 01/2018)','Panjiva; DNIT','Referência'],
+['Polaco S.A. Import Export','POLACO','—','—','—','—','—','Cama sintética estampada','AP Trade (e Arte e Cazza)','Exclusiva (maquila 14/2020)','Lista maquila MIC','Referência'],
+['Casatex S.A.','CASATEX','—','—','—','—','—','Cama sintética, cobertor','Rhinos (quase exclusiva)','Quase exclusiva (maquila 04/2019)','Lista maquila MIC','Buscar o RUC na DNIT'],
+['Alnitak (Karsten)','ALNITAK','—','Parque GICAL, Ruta PY02, Minga Guazú (inaugurada 26/mar/2026)','—','—','—','Toalha','Karsten','Exclusiva','America Retail; InfoNegocios','Referência (gerente industrial: Rodrigo Prade)'],
+['Realy S.A.','REALY','—','—','—','—','—','Cap. 94 (talvez móveis/colchão)','Solar Móveis (Panjiva)','? (maquila 27/2012)','Lista maquila MIC','Confirmar o produto antes'],
+['REDIEX (agência oficial de exportação)','','—','Asunción','+595 21 616 3000','viviana.lima@rediex.gov.py','www.rediex.gov.py','Contato: Viviana Lima, Plataforma Textil y Confecciones','—','Institucional','Guia 2022','Pedir lista atualizada de fábricas de cama/mesa/banho e apresentações'],
+['CNIME / MIC (Conselho Nacional da Maquila)','','—','Asunción','—','—','www.mic.gov.py','Lista oficial de maquiladoras (aba seguinte)','—','Institucional','informacionpublica.paraguay.gov.py','Pedir lista atualizada com endereços e contatos (pedido de informação pública)']]
 crow=[[c[0],c[2],c[3],c[4],c[5],c[6],c[7],c[8],(py25(c[1]) if c[1] else None),c[9],c[10],c[11]] for c in CT]
 CH=['Fábrica','RUC','Endereço / cidade','Telefone','E-mail','Site','Produto','Clientes no Brasil','US$ mi 2025 (cap. 63+94)','Situação','Fonte do contato','Próximo passo']
 CW=[34,13,50,30,30,22,34,34,12,16,26,50]
 CN='Contatos levantados em fontes públicas (dez/2026). Telefones e e-mails do Guia Paraguay Exporta 2022 podem estar desatualizados. "Aberta" = vende para vários importadores brasileiros. US$ 2025 = soma das grafias no relatório da Focus.'
 sheet('5d_PY_contatos',CH,crow,CW,CN)
+import json as _j
+FALSE={'PARANA TEXTIL S.A.','SAN ANTONIO TEXTIL S.A.','TEXTIL SAN FRANCISCO S.A EMISORA','TEXTIL SOLUTIONS S.A.','UNION BUSINESS S.A.'}
+mq=[]
+for n,r,m,hit in _j.load(open('pyx/maq.json')):
+    hit=[] if n in FALSE else hit
+    v=round(sum(x[3] for x in rows if x[1] in hit),2) if hit else None
+    mq.append([n,r,m.capitalize() if m else None,'Sim' if hit else 'Não',v])
+mq.sort(key=lambda x:-(x[4] or 0))
+sheet('5e_PY_maquila_textil',['Empresa (razão social)','Resolução maquila','Mês','Exportou cap. 63/94 ao Brasil em 2025?','US$ mi 2025'],mq,[60,14,12,22,12],'Lista oficial de empresas com programa de maquila aprovado, setor Confecciones y Textiles (MIC/CNIME, pedido de informação pública, dez/2024). Inclui confecção de roupa; só as marcadas "Sim" venderam cama/mesa/banho/cap. 94 ao Brasil em 2025.')
+
 # 7 delta
 dl=[['Exportação Delta → Fatex 2025 (dado Brasil)','US$ 49,8 mi','Base Fatex 2025'],
 ['Cobertor 6301.40','US$ 25,2 mi · 7.732 t · US$ 3,26/kg',''],['Toalha 6302.60','US$ 16,4 mi · 2.541 t · US$ 6,44/kg',''],
@@ -243,7 +256,7 @@ src=[['Comex Stat/MDIC','Importação oficial por NCM e país, 2019-2026 (jan-ou
 sheet('10_Fontes',['Fonte','O que foi usado','Onde'],src,[34,100,40])
 ws=wb['Sheet'];ws.title='0_LEIA-ME'
 txt=['Planilha-mestre — Importação de cama, mesa e banho (Focus)','',
-'Abas:','1_Mercado_NCM — tamanho por segmento 2019-2026','2_Origem — países por NCM e ano','3_Importadores_25x26 — quem compra, 2025 x 2026','4_Exportadores_25x26 — quem vende, 2025 x 2026','5_Paraguai_mapa — marca brasileira → fábrica paraguaia','5b_PY_matriz_2026 — todas as relações fábrica PY → importador BR (jan-out/26)','5c_PY_exportadores_2025 — exportadores PY ao Brasil 2025, cap. 63 e 94','5d_PY_contatos — contatos das fábricas paraguaias','6_Delta_ciclo — caso Delta/Fatex/Corttex','7_PY_tecidos — fleece e atoalhado importados pelo Paraguai','8_Grupos_societarios — CNPJs e sócios','9_Fatex_2025 — linhas e fabricantes da Fatex','10_Fontes — fontes e ressalvas','',
+'Abas:','1_Mercado_NCM — tamanho por segmento 2019-2026','2_Origem — países por NCM e ano','3_Importadores_25x26 — quem compra, 2025 x 2026','4_Exportadores_25x26 — quem vende, 2025 x 2026','5_Paraguai_mapa — marca brasileira → fábrica paraguaia','5b_PY_matriz_2026 — todas as relações fábrica PY → importador BR (jan-out/26)','5c_PY_exportadores_2025 — exportadores PY ao Brasil 2025, cap. 63 e 94','5d_PY_contatos — contatos das fábricas paraguaias','5e_PY_maquila_textil — lista oficial de maquiladoras têxteis (MIC)','6_Delta_ciclo — caso Delta/Fatex/Corttex','7_PY_tecidos — fleece e atoalhado importados pelo Paraguai','8_Grupos_societarios — CNPJs e sócios','9_Fatex_2025 — linhas e fabricantes da Fatex','10_Fontes — fontes e ressalvas','',
 'Planilhas de apoio já existentes: Heimtextil_2027_expositores.xlsx, Canton_Fair_expositores_x_Brasil.xlsx, Feiras_tecidos_expositores.xlsx, Importadores_x_Exportadores_2026.xlsx, Base_cotacao_fornecedores_2025.xlsx']
 for i,t in enumerate(txt,1): ws.cell(i,1,t).font=Font(bold=(i==1),size=13 if i==1 else 11)
 ws.column_dimensions['A'].width=110
