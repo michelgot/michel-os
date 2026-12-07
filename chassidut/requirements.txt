@@ -1,0 +1,5 @@
+anthropic>=2.17
+requests>=2.31
+# opcional, só para o servidor HTTP:
+fastapi>=0.110
+uvicorn>=0.29
