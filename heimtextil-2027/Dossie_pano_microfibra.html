@@ -77,9 +77,9 @@ tr.hl td{background:color-mix(in srgb,var(--red) 9%,transparent)}
 </style>
 
 <section class="band"><div class="wrap">
-<span class="tab">Viabilidade de importação · Focus</span>
+<span class="tab">Mercado importado · Focus</span>
 <h1>Pano de microfibra: US$ 10 milhões por ano, sem dono, comprado a centavos por peça</h1>
-<p class="lede">Em 2025 o Brasil importou cerca de 74 milhões de panos e toalhas de microfibra para limpeza (NCM 6307.10). Quase tudo vem da China, a 364 importadores, e nenhum tem 10%. O pano 30×30 do anúncio sai da fábrica por US$ 0,08 a 0,13. Importado, um kit de 10 custa cerca de R$ 14 no estoque. No marketplace ele só empata perto de R$ 27 e dá prejuízo a R$ 19,99; no atacado a margem existe, mas é fina (cerca de 10%).</p>
+<p class="lede">Em 2025 o Brasil importou cerca de 74 milhões de panos e toalhas de microfibra para limpeza (NCM 6307.10). Quase tudo vem da China, a 364 importadores, e nenhum tem 10%. O pano 30×30 do anúncio sai da fábrica por US$ 0,08 a 0,13.</p>
 <div class="kpis">
 <div class="kpi"><b>US$ 10,2 mi</b><span>FOB 2025, só microfibra (43% do NCM)</span></div>
 <div class="kpi"><b>~74 mi</b><span>peças por ano (estimado)</span></div>
@@ -132,46 +132,6 @@ tr.hl td{background:color-mix(in srgb,var(--red) 9%,transparent)}
 </div>
 </div></section>
 
-<section class="band" style="padding-top:0"><div class="wrap">
-<div class="calc">
-<h2>Conta de um kit de 10 panos 30×30</h2>
-<p class="sub">Mude os números. Os padrões vêm dos dados acima; os tributos são uma estimativa e devem ser conferidos com o despachante.</p>
-<div class="btns" role="group" aria-label="Canal">
-<button type="button" data-p="ml" aria-pressed="true">Marketplace R$ 29,99</button>
-<button type="button" data-p="ml20" aria-pressed="false">Marketplace R$ 19,99</button>
-<button type="button" data-p="b2b" aria-pressed="false">Atacado para varejo</button>
-</div>
-<div class="calcg">
-<form class="inp" id="f" onsubmit="return false">
-<div class="grp">Compra</div>
-<label>FOB por peça (US$)<input id="fob" type="number" step="0.01" value="0.11"></label>
-<label>Peças por kit<input id="pk" type="number" step="1" value="10"></label>
-<label>Embalagem e etiqueta por kit (US$)<input id="emb" type="number" step="0.01" value="0.08"></label>
-<label>Câmbio R$/US$<input id="fx" type="number" step="0.01" value="5.77"></label>
-<label>Frete e seguro (% do FOB)<input id="fr" type="number" step="1" value="30"></label>
-<div class="grp">Tributos e despesas de importação</div>
-<label>Imposto de importação (%)<input id="ii" type="number" step="1" value="35"></label>
-<label>PIS + Cofins importação (%)<input id="pc" type="number" step="0.1" value="11.75"></label>
-<label>ICMS importação (%)<select id="icms"><option value="4">4% (com benefício estadual)</option><option value="18">18% (sem benefício)</option></select></label>
-<label>Despacho, porto, frete interno (% do CIF)<input id="desp" type="number" step="1" value="8"></label>
-<div class="grp">Venda</div>
-<label>Preço de venda do kit (R$)<input id="pv" type="number" step="0.01" value="29.99"></label>
-<label>Comissão do canal (%)<input id="com" type="number" step="0.5" value="14"></label>
-<label>Taxa fixa e frete por venda (R$)<input id="fixa" type="number" step="0.5" value="6.5"></label>
-<label>Impostos sobre a venda (%)<input id="iv" type="number" step="0.5" value="10"></label>
-</form>
-<div>
-<div class="big">
-<div><b id="o1">–</b><span>custo no estoque por kit</span></div>
-<div><b id="o2">–</b><span>custo por peça</span></div>
-<div><b id="o3">–</b><span>margem por kit</span></div>
-</div>
-<div class="wf" id="wf"></div>
-<p class="note" id="be"></p>
-</div>
-</div>
-</div>
-</div></section>
 
 <section class="band" style="padding-top:0"><div class="wrap rule">
 <h2>O que pesa na decisão</h2>
@@ -180,10 +140,9 @@ tr.hl td{background:color-mix(in srgb,var(--red) 9%,transparent)}
 <li><b>O preço depende da gramatura</b>A diferença entre US$ 0,08 e US$ 0,13 por peça é quase toda peso: 200–250 g/m² é o padrão do mercado. Comparar cotações por g/m² e tamanho, não por kit.</li>
 <li><b>Os clientes da Focus importam sozinhos</b>Hiper, Camesa e Rhinos já compram direto. No atacado, a Focus disputa os varejistas menores e o mix com cama, mesa e banho.</li>
 <li><b>Classificação fiscal</b>Pano de limpeza vai em 6307.10; toalha de banho ou esporte de microfibra, em 6302.93. Os dois têm 35% de imposto de importação, mas a descrição precisa bater com o produto.</li>
-<li><b>Kit barato no marketplace</b>A R$ 19,99, a taxa fixa e a comissão levam cerca de 45% do preço. Com FOB de US$ 0,11 por peça, o kit de 10 só empata perto de R$ 27; com US$ 0,08, perto de R$ 24.</li>
 <li><b>Prazo e mínimo</b>Pano de microfibra é leve e ocupa volume: o frete pesa cerca de 30% do FOB nas declarações de 2025. Consolidar com cama, mesa e banho no mesmo contêiner reduz esse peso.</li>
 </ul>
-<p class="note">Fontes: base de importação declaração a declaração do NCM 6307.10, 2025 (US$ 23,8 mi, 97% do oficial), classificada pela descrição; Comex Stat/MDIC 2023–2026; câmbio PTAX de 08/12/2026. Peças por kit e tamanho foram lidos da descrição e podem ter erros. Preços de venda: anúncios de kit 10 e 20 panos no marketplace (R$ 19,99 a R$ 43,99).</p>
+<p class="note">Fontes: base de importação declaração a declaração do NCM 6307.10, 2025 (US$ 23,8 mi, 97% do oficial), classificada pela descrição; Comex Stat/MDIC 2023–2026. Peças por kit e tamanho foram lidos da descrição e podem ter erros.</p>
 </div></section>
 
 <script>
@@ -200,28 +159,6 @@ document.getElementById('sz').innerHTML=SZ.map(r=>`<tr${r[5]?' class="hl"':''}><
 const mm=Math.max(...MO),ML='J F M A M J J A S O N D'.split(' ');
 document.getElementById('mo').innerHTML=MO.map((v,i)=>`<div class="${i==11?'lo':''}" style="height:${v/mm*100}%" title="${ML[i]}: US$ ${v} mil"></div>`).join('');
 document.getElementById('ml').innerHTML=MO.map((v,i)=>`<span>${ML[i]}<br>${v}</span>`).join('');
-const P={ml:{pv:29.99,com:14,fixa:6.5,iv:10},ml20:{pv:19.99,com:14,fixa:6.5,iv:10},b2b:{pv:19.9,com:0,fixa:0.6,iv:14}};
-const $=id=>document.getElementById(id),v=id=>parseFloat($(id).value)||0;
-const R=n=>'R$ '+f(n,2);
-function calc(){
-const fx=v('fx'),pk=v('pk');
-const fob=(v('fob')*pk+v('emb'))*fx;
-const fr=fob*v('fr')/100,cif=fob+fr;
-const ii=cif*v('ii')/100,pc=cif*v('pc')/100;
-const icB=(cif+ii+pc)/(1-v('icms')/100),ic=icB-(cif+ii+pc);
-const de=cif*v('desp')/100;
-const cost=cif+ii+pc+ic+de;
-const pv=v('pv'),com=pv*v('com')/100,fixa=v('fixa'),iv=pv*v('iv')/100;
-const mar=pv-com-fixa-iv-cost;
-$('o1').textContent=R(cost);$('o2').textContent=R(cost/pk);
-$('o3').textContent=R(mar)+' ('+f(pv?mar/pv*100:0,0)+'%)';$('o3').className=mar>=0?'pos':'neg';
-const steps=[["FOB + embalagem",fob,""],["Frete e seguro",fr,""],["Imposto de importação",ii,"tax"],["PIS/Cofins + ICMS",pc+ic,"tax"],["Despesas de importação",de,"tax"],["Comissão + taxa do canal",com+fixa,"ml"],["Impostos na venda",iv,"ml"],[mar>=0?"Margem":"Prejuízo",Math.abs(mar),mar>=0?"m":"neg"]];
-const tot=Math.max(pv,cost+com+fixa+iv);let x=0;
-$('wf').innerHTML=steps.map(s=>{const l=x/tot*100,w=s[1]/tot*100;if(s[2]!=='neg')x+=s[1];const left=s[2]==='neg'?(pv/tot*100):l;return `<div class="row"><span>${s[0]}</span><span class="t"><span class="seg ${s[2]}" style="left:${left}%;width:${Math.max(w,.4)}%"></span></span><span class="v">${R(s[1])}</span></div>`}).join('')+`<div class="row" style="border-top:1px solid var(--ln);padding-top:5px"><b>Preço de venda</b><span class="t"><span class="seg" style="left:0;width:${pv/tot*100}%;background:var(--ink);opacity:.15"></span></span><b class="v">${R(pv)}</b></div>`;
-const k=1-v('com')/100-v('iv')/100;const be=k>0?(cost+fixa)/k:0;
-$('be').textContent=`Preço mínimo para empatar: ${R(be)} por kit. Custo de importação por peça: US$ ${f(cost/pk/fx,3)} (FOB × ${f(cost/fob,2)}).`;
-}
-document.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>{const p=P[b.dataset.p];for(const k in p)$(k).value=p[k];document.querySelectorAll('[data-p]').forEach(x=>x.setAttribute('aria-pressed',x===b));calc()}));
-$('f').addEventListener('input',calc);calc();
+
 }
 </script>
