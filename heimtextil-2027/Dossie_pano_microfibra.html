@@ -1,0 +1,227 @@
+<title>Pano de microfibra</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a one-page briefing for a sourcing decision
+   IDEA a business-paper leader page: finding up top, figures, charts, then a cost sheet
+   PICTURE the cost waterfall of one kit, from FOB to shelf price, driven by the calculator
+   COLOUR white ground, ink #121212, red #e3120b for the finding, slate #2e6f8e for data, pale #e3ecf0 panels
+   TYPE Source Serif 4 600 headlines + Inter text
+   LAYOUT laptop: title + key figures row, then importer chart beside unit table; phone: stacked in that order */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#eef2f4);--mut:light-dark(#5b6670,#9fb0bb);--red:light-dark(#e3120b,#ff5a4e);--sl:light-dark(#2e6f8e,#6fb3d6);--pa:light-dark(#e3ecf0,#1b2a33);--ln:light-dark(#d5dde2,#2b3c47);--gr:light-dark(#1f7a4d,#5fd39a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.tab{display:inline-block;background:var(--red);color:#fff;font-weight:700;font-size:13px;padding:3px 10px;margin-bottom:14px}
+h1{font:600 clamp(30px,4.4vw,48px)/1.06 "Source Serif 4",Georgia,serif;letter-spacing:-.02em;margin:0 0 12px;max-width:22ch}
+h2{font:600 clamp(22px,2.6vw,28px)/1.15 "Source Serif 4",Georgia,serif;letter-spacing:-.01em;margin:0 0 6px}
+.lede{font-size:17px;max-width:68ch;margin:0;color:var(--ink)}
+.sub{color:var(--mut);font-size:14px;margin:0 0 14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5em,1fr));gap:0;border-top:2px solid var(--ink);margin-top:22px}
+.kpi{padding:12px 14px 12px 0;border-bottom:1px solid var(--ln)}
+.kpi b{display:block;font:600 clamp(24px,2.6vw,32px)/1.1 "Source Serif 4",Georgia,serif;white-space:nowrap}
+.kpi span{font-size:13.5px;color:var(--mut)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
+@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.rule{border-top:1px solid var(--ink);padding-top:14px}
+.bars{display:grid;gap:6px}
+.bar{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}
+.bar .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar .t{height:16px;background:var(--pa)}
+.bar .f{height:100%;background:var(--sl)}
+.bar.hi .f{background:var(--red)}
+.bar .v{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--mut);font-size:13.5px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th{font-weight:600;text-align:left;border-bottom:1.5px solid var(--ink);padding:7px 8px 7px 0;font-size:13.5px;color:var(--mut)}
+td{border-bottom:1px solid var(--ln);padding:8px 8px 8px 0;vertical-align:top}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.hl td{background:color-mix(in srgb,var(--red) 9%,transparent)}
+.note{font-size:13.5px;color:var(--mut);margin:10px 0 0}
+.months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;align-items:end;height:150px;margin-top:8px}
+.months div{background:var(--sl);position:relative}
+.months div.lo{background:color-mix(in srgb,var(--sl) 45%,transparent)}
+.mlab{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;font-size:12.5px;color:var(--mut);text-align:center;margin-top:4px}
+.calc{background:var(--pa);padding:clamp(16px,2.5vw,28px)}
+.calcg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(18px,3vw,40px)}
+@media(max-width:860px){.calcg{grid-template-columns:minmax(0,1fr)}}
+.inp{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:10px 16px}
+.inp label{display:grid;gap:3px;font-size:13.5px;color:var(--mut)}
+.inp input,.inp select{font:16px Inter,system-ui,sans-serif;padding:8px 10px;border:1px solid var(--ln);background:var(--bg);color:var(--ink);width:100%}
+.inp fieldset{border:0;padding:0;margin:0;display:contents}
+.grp{grid-column:1/-1;font-weight:600;font-size:14px;color:var(--ink);margin-top:6px;border-bottom:1px solid var(--ln);padding-bottom:3px}
+.wf{display:grid;gap:5px;margin-top:6px}
+.wf .row{display:grid;grid-template-columns:minmax(0,10.5em) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}
+.wf .t{position:relative;height:22px}
+.wf .seg{position:absolute;top:0;bottom:0;background:var(--sl)}
+.wf .seg.tax{background:#8a9aa5}
+.wf .seg.ml{background:#c79a2b}
+.wf .seg.m{background:var(--gr)}
+.wf .seg.neg{background:var(--red)}
+.wf .v{white-space:nowrap;font-variant-numeric:tabular-nums}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px;margin:4px 0 14px}
+.big div{background:var(--bg);padding:10px 12px}
+.big b{display:block;font:600 26px/1.1 "Source Serif 4",Georgia,serif;white-space:nowrap}
+.big span{font-size:13px;color:var(--mut)}
+.pos{color:var(--gr)}.neg{color:var(--red)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.btns button{font:500 14px Inter,system-ui,sans-serif;padding:9px 12px;border:1px solid var(--ln);background:var(--bg);color:var(--ink);cursor:pointer;min-height:40px}
+.btns button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.pts{display:grid;grid-template-columns:repeat(auto-fit,minmax(17em,1fr));gap:14px 28px;padding:0;margin:0;list-style:none}
+.pts li{border-top:1px solid var(--ln);padding-top:10px}
+.pts b{display:block;margin-bottom:2px}
+@media(max-width:600px){.bar{grid-template-columns:minmax(0,9em) minmax(0,1fr) auto}table{font-size:13px}th,td{padding:6px 4px}.months{height:110px}}
+</style>
+
+<section class="band"><div class="wrap">
+<span class="tab">Viabilidade de importação · Focus</span>
+<h1>Pano de microfibra: US$ 10 milhões por ano, sem dono, comprado a centavos por peça</h1>
+<p class="lede">Em 2025 o Brasil importou cerca de 74 milhões de panos e toalhas de microfibra para limpeza (NCM 6307.10). Quase tudo vem da China, a 364 importadores, e nenhum tem 10%. O pano 30×30 do anúncio sai da fábrica por US$ 0,08 a 0,13. Importado, um kit de 10 custa cerca de R$ 14 no estoque. No marketplace ele só empata perto de R$ 27 e dá prejuízo a R$ 19,99; no atacado a margem existe, mas é fina (cerca de 10%).</p>
+<div class="kpis">
+<div class="kpi"><b>US$ 10,2 mi</b><span>FOB 2025, só microfibra (43% do NCM)</span></div>
+<div class="kpi"><b>~74 mi</b><span>peças por ano (estimado)</span></div>
+<div class="kpi"><b>US$ 0,14</b><span>FOB médio por peça</span></div>
+<div class="kpi"><b>US$ 3,63/kg</b><span>2.800 toneladas</span></div>
+<div class="kpi"><b>98%</b><span>da China</span></div>
+<div class="kpi"><b>9%</b><span>maior importador (EVC)</span></div>
+</div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap grid2">
+<div class="rule">
+<h2>Ninguém domina: o maior tem 9%</h2>
+<p class="sub">Share do valor FOB de pano de microfibra, 2025. À direita: US$ mil · peças estimadas.</p>
+<div class="bars" id="imp"></div>
+<p class="note">Os concorrentes de cama, mesa e banho já estão aqui: Hiper Têxtil, Camesa e Rhinos. O resto é limpeza (Bettanin, Interbrilho, Goedert), varejo (Walmart, Carrefour) e automotivo (Akora, Kers).</p>
+</div>
+<div class="rule">
+<h2>Como é vendido: 56% por peça, 28% em kit</h2>
+<p class="sub">Valor por unidade de medida declarada na importação, 2025.</p>
+<div class="scroll"><table>
+<thead><tr><th>Unidade</th><th class="r">Share</th><th class="r">Volume</th><th class="r">US$ por unidade</th><th class="r">US$/kg</th></tr></thead>
+<tbody id="un"></tbody></table></div>
+<h2 style="margin-top:22px;font-size:21px">Preço por peça, por tamanho</h2>
+<div class="scroll"><table>
+<thead><tr><th>Tamanho</th><th class="r">Peças/ano</th><th class="r">US$/peça típico</th><th class="r">Faixa</th><th class="r">g/peça</th></tr></thead>
+<tbody id="sz"></tbody></table></div>
+<p class="note">Kits convertidos em peças pela descrição ("kit com 10", "3 peças"); 82% do valor teve a quantidade de peças identificada. 73% das declarações não informam o tamanho.</p>
+</div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap grid2">
+<div class="rule">
+<h2>Compra todo mês, com pico em agosto</h2>
+<p class="sub">US$ mil FOB por mês, 2025 (dezembro parcial, até o dia 16).</p>
+<div class="months" id="mo"></div><div class="mlab" id="ml"></div>
+</div>
+<div class="rule">
+<h2>Preço caindo, volume subindo</h2>
+<p class="sub">NCM 6307.10 inteiro, dado oficial Comex Stat.</p>
+<div class="scroll"><table>
+<thead><tr><th>Ano</th><th class="r">US$ mi</th><th class="r">Toneladas</th><th class="r">US$/kg</th></tr></thead>
+<tbody>
+<tr><td>2023</td><td class="r">15,5</td><td class="r">3.531</td><td class="r">4,39</td></tr>
+<tr><td>2024</td><td class="r">19,8</td><td class="r">4.872</td><td class="r">4,07</td></tr>
+<tr><td>2025</td><td class="r">24,5</td><td class="r">7.006</td><td class="r">3,50</td></tr>
+<tr><td>2026 jan–nov</td><td class="r">22,0</td><td class="r">6.695</td><td class="r">3,29</td></tr>
+</tbody></table></div>
+<p class="note">O volume dobrou desde 2023 e o preço por kg caiu 25%: é um produto de escala, e quem entra compete em preço. Parte da toalha de microfibra (banho e esporte) é declarada em outro NCM, o 6302.93 (US$ 17,9 mi em 2026; Fatex lidera).</p>
+</div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<div class="calc">
+<h2>Conta de um kit de 10 panos 30×30</h2>
+<p class="sub">Mude os números. Os padrões vêm dos dados acima; os tributos são uma estimativa e devem ser conferidos com o despachante.</p>
+<div class="btns" role="group" aria-label="Canal">
+<button type="button" data-p="ml" aria-pressed="true">Marketplace R$ 29,99</button>
+<button type="button" data-p="ml20" aria-pressed="false">Marketplace R$ 19,99</button>
+<button type="button" data-p="b2b" aria-pressed="false">Atacado para varejo</button>
+</div>
+<div class="calcg">
+<form class="inp" id="f" onsubmit="return false">
+<div class="grp">Compra</div>
+<label>FOB por peça (US$)<input id="fob" type="number" step="0.01" value="0.11"></label>
+<label>Peças por kit<input id="pk" type="number" step="1" value="10"></label>
+<label>Embalagem e etiqueta por kit (US$)<input id="emb" type="number" step="0.01" value="0.08"></label>
+<label>Câmbio R$/US$<input id="fx" type="number" step="0.01" value="5.77"></label>
+<label>Frete e seguro (% do FOB)<input id="fr" type="number" step="1" value="30"></label>
+<div class="grp">Tributos e despesas de importação</div>
+<label>Imposto de importação (%)<input id="ii" type="number" step="1" value="35"></label>
+<label>PIS + Cofins importação (%)<input id="pc" type="number" step="0.1" value="11.75"></label>
+<label>ICMS importação (%)<select id="icms"><option value="4">4% (com benefício estadual)</option><option value="18">18% (sem benefício)</option></select></label>
+<label>Despacho, porto, frete interno (% do CIF)<input id="desp" type="number" step="1" value="8"></label>
+<div class="grp">Venda</div>
+<label>Preço de venda do kit (R$)<input id="pv" type="number" step="0.01" value="29.99"></label>
+<label>Comissão do canal (%)<input id="com" type="number" step="0.5" value="14"></label>
+<label>Taxa fixa e frete por venda (R$)<input id="fixa" type="number" step="0.5" value="6.5"></label>
+<label>Impostos sobre a venda (%)<input id="iv" type="number" step="0.5" value="10"></label>
+</form>
+<div>
+<div class="big">
+<div><b id="o1">–</b><span>custo no estoque por kit</span></div>
+<div><b id="o2">–</b><span>custo por peça</span></div>
+<div><b id="o3">–</b><span>margem por kit</span></div>
+</div>
+<div class="wf" id="wf"></div>
+<p class="note" id="be"></p>
+</div>
+</div>
+</div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap rule">
+<h2>O que pesa na decisão</h2>
+<ul class="pts">
+<li><b>Escala e fornecedores prontos</b>Shijiazhuang e Hebei, Suzhou, Yiwu e Ningbo concentram as fábricas (Lianyungang Ark, Jiangsu Big Well, Suzhou Rongwen, Shijiazhuang Jiekai e Decai). Todas exportam para vários importadores brasileiros.</li>
+<li><b>O preço depende da gramatura</b>A diferença entre US$ 0,08 e US$ 0,13 por peça é quase toda peso: 200–250 g/m² é o padrão do mercado. Comparar cotações por g/m² e tamanho, não por kit.</li>
+<li><b>Os clientes da Focus importam sozinhos</b>Hiper, Camesa e Rhinos já compram direto. No atacado, a Focus disputa os varejistas menores e o mix com cama, mesa e banho.</li>
+<li><b>Classificação fiscal</b>Pano de limpeza vai em 6307.10; toalha de banho ou esporte de microfibra, em 6302.93. Os dois têm 35% de imposto de importação, mas a descrição precisa bater com o produto.</li>
+<li><b>Kit barato no marketplace</b>A R$ 19,99, a taxa fixa e a comissão levam cerca de 45% do preço. Com FOB de US$ 0,11 por peça, o kit de 10 só empata perto de R$ 27; com US$ 0,08, perto de R$ 24.</li>
+<li><b>Prazo e mínimo</b>Pano de microfibra é leve e ocupa volume: o frete pesa cerca de 30% do FOB nas declarações de 2025. Consolidar com cama, mesa e banho no mesmo contêiner reduz esse peso.</li>
+</ul>
+<p class="note">Fontes: base de importação declaração a declaração do NCM 6307.10, 2025 (US$ 23,8 mi, 97% do oficial), classificada pela descrição; Comex Stat/MDIC 2023–2026; câmbio PTAX de 08/12/2026. Peças por kit e tamanho foram lidos da descrição e podem ter erros. Preços de venda: anúncios de kit 10 e 20 panos no marketplace (R$ 19,99 a R$ 43,99).</p>
+</div></section>
+
+<script>
+{
+const IMP=[["EVC Industrial",940,9.2,1948],["Hiper Têxtil",649,6.4,3441,1],["Yaha Importadora",544,5.4,2529],["Interbrilho",407,4.0,null],["CVF Logística",396,3.9,1130],["WMB (Walmart)",366,3.6,541],["Goedert",358,3.5,2260],["Akora (automotivo)",326,3.2,1909],["Bettanin",295,2.9,811],["Inoven",247,2.4,null],["Delta Max",244,2.4,4364],["Camesa",234,2.3,2580,1],["Kezian",221,2.2,null],["Rhinos",206,2.0,null,1]];
+const UN=[["Peça ou unidade",55.8,"24,9 mi un.","0,23 por peça","3,98"],["Kit, pacote ou jogo",28.4,"7,7 mi kits","0,38 por kit","3,33"],["Caixa ou fardo",12.6,"106 mil cx.","12,04 por caixa","2,99"],["Outras",3.2,"0,9 mi","0,36","4,20"]];
+const SZ=[["30×30",3.5,"0,08","0,04–0,16","31",1],["30×40 e 30×60",0.85,"0,18","0,09–0,20","49"],["40×40",8.5,"0,17","0,10–0,42","67"],["40×60 e 40×80",0.83,"0,29","0,21–0,53","—"],["Toalha maior",2.8,"0,29","0,21–0,50","77"],["Não informado",43.7,"0,22","0,10–0,46","—"]];
+const MO=[1058,1025,640,707,593,786,953,1253,850,1033,1022,240];
+const mx=Math.max(...IMP.map(r=>r[2]));
+const f=(n,d=1)=>n.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
+document.getElementById('imp').innerHTML=IMP.map(r=>`<div class="bar${r[4]?' hi':''}"><span class="n">${r[0]}</span><span class="t"><span class="f" style="display:block;width:${r[2]/mx*100}%"></span></span><span class="v">${f(r[2])}% · ${f(r[1],0)} · ${r[3]?f(r[3]/1000,1)+' mi pç':'cx.'}</span></div>`).join('');
+document.getElementById('un').innerHTML=UN.map(r=>`<tr><td>${r[0]}</td><td class="r">${f(r[1])}%</td><td class="r">${r[2]}</td><td class="r">${r[3]}</td><td class="r">${r[4]}</td></tr>`).join('');
+document.getElementById('sz').innerHTML=SZ.map(r=>`<tr${r[5]?' class="hl"':''}><td>${r[0]}</td><td class="r">${f(r[1])} mi</td><td class="r">${r[2]}</td><td class="r">${r[3]}</td><td class="r">${r[4]}</td></tr>`).join('');
+const mm=Math.max(...MO),ML='J F M A M J J A S O N D'.split(' ');
+document.getElementById('mo').innerHTML=MO.map((v,i)=>`<div class="${i==11?'lo':''}" style="height:${v/mm*100}%" title="${ML[i]}: US$ ${v} mil"></div>`).join('');
+document.getElementById('ml').innerHTML=MO.map((v,i)=>`<span>${ML[i]}<br>${v}</span>`).join('');
+const P={ml:{pv:29.99,com:14,fixa:6.5,iv:10},ml20:{pv:19.99,com:14,fixa:6.5,iv:10},b2b:{pv:19.9,com:0,fixa:0.6,iv:14}};
+const $=id=>document.getElementById(id),v=id=>parseFloat($(id).value)||0;
+const R=n=>'R$ '+f(n,2);
+function calc(){
+const fx=v('fx'),pk=v('pk');
+const fob=(v('fob')*pk+v('emb'))*fx;
+const fr=fob*v('fr')/100,cif=fob+fr;
+const ii=cif*v('ii')/100,pc=cif*v('pc')/100;
+const icB=(cif+ii+pc)/(1-v('icms')/100),ic=icB-(cif+ii+pc);
+const de=cif*v('desp')/100;
+const cost=cif+ii+pc+ic+de;
+const pv=v('pv'),com=pv*v('com')/100,fixa=v('fixa'),iv=pv*v('iv')/100;
+const mar=pv-com-fixa-iv-cost;
+$('o1').textContent=R(cost);$('o2').textContent=R(cost/pk);
+$('o3').textContent=R(mar)+' ('+f(pv?mar/pv*100:0,0)+'%)';$('o3').className=mar>=0?'pos':'neg';
+const steps=[["FOB + embalagem",fob,""],["Frete e seguro",fr,""],["Imposto de importação",ii,"tax"],["PIS/Cofins + ICMS",pc+ic,"tax"],["Despesas de importação",de,"tax"],["Comissão + taxa do canal",com+fixa,"ml"],["Impostos na venda",iv,"ml"],[mar>=0?"Margem":"Prejuízo",Math.abs(mar),mar>=0?"m":"neg"]];
+const tot=Math.max(pv,cost+com+fixa+iv);let x=0;
+$('wf').innerHTML=steps.map(s=>{const l=x/tot*100,w=s[1]/tot*100;if(s[2]!=='neg')x+=s[1];const left=s[2]==='neg'?(pv/tot*100):l;return `<div class="row"><span>${s[0]}</span><span class="t"><span class="seg ${s[2]}" style="left:${left}%;width:${Math.max(w,.4)}%"></span></span><span class="v">${R(s[1])}</span></div>`}).join('')+`<div class="row" style="border-top:1px solid var(--ln);padding-top:5px"><b>Preço de venda</b><span class="t"><span class="seg" style="left:0;width:${pv/tot*100}%;background:var(--ink);opacity:.15"></span></span><b class="v">${R(pv)}</b></div>`;
+const k=1-v('com')/100-v('iv')/100;const be=k>0?(cost+fixa)/k:0;
+$('be').textContent=`Preço mínimo para empatar: ${R(be)} por kit. Custo de importação por peça: US$ ${f(cost/pk/fx,3)} (FOB × ${f(cost/fob,2)}).`;
+}
+document.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>{const p=P[b.dataset.p];for(const k in p)$(k).value=p[k];document.querySelectorAll('[data-p]').forEach(x=>x.setAttribute('aria-pressed',x===b));calc()}));
+$('f').addEventListener('input',calc);calc();
+}
+</script>
