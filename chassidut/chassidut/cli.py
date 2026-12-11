@@ -1,6 +1,7 @@
 """Linha de comando.
 
   python -m chassidut secoes "Toldot Yaakov Yosef"
+  python -m chassidut baixar "Toldot Yaakov Yosef"
   python -m chassidut traduzir "Toldot Yaakov Yosef, Introduction" --ate 10
   python -m chassidut lote     "Toldot Yaakov Yosef, Bereshit"      # 50% mais barato
   python -m chassidut coletar  "Toldot Yaakov Yosef, Bereshit"
@@ -17,6 +18,8 @@ def main():
     sub = ap.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("secoes", help="lista as seções de um livro")
     s.add_argument("livro")
+    b = sub.add_parser("baixar", help="baixa o livro inteiro do Sefaria (texto + fontes)")
+    b.add_argument("livro")
     for nome, ajuda in [("traduzir", "traduz agora"), ("lote", "envia para a Batch API"),
                         ("coletar", "busca resultado do lote"), ("html", "gera o HTML")]:
         p = sub.add_parser(nome, help=ajuda)
@@ -30,6 +33,13 @@ def main():
     if a.cmd == "secoes":
         for c in sefaria.indice(a.livro):
             print(f"{c['ref']:55} {c['he']:30} {c['paragrafos']} §")
+        return
+    if a.cmd == "baixar":
+        secs = sefaria.indice(a.livro)
+        for c in secs:
+            doc = traduzir.carregar(c["ref"])
+            print(f"{c['ref']}: {len(doc['paragrafos'])} §")
+        print(f"{len(secs)} seções salvas em {traduzir.SAIDA}")
         return
     if a.cmd == "traduzir":
         traduzir.traduzir(a.ref, a.de, a.ate, a.modelo, a.esforco)

@@ -14,8 +14,9 @@ Começa pelo *Toledot Yaakov Yosef* (edição Eichen, Jerusalém 2011, no Sefari
 qualquer livro do Sefaria (Noam Elimelech, Kedushat Levi, Meor Einayim, Degel Machane Efraim,
 Tanya...).
 
-Exemplo pronto: [`exemplos/toledot_yaakov_yosef_hakdama_1-5.html`](exemplos/toledot_yaakov_yosef_hakdama_1-5.html)
-(Introdução, §1–5).
+Exemplo pronto: [`exemplos/toledot_yaakov_yosef_hakdama.html`](exemplos/toledot_yaakov_yosef_hakdama.html)
+(Introdução, §1–15). O livro inteiro já está baixado em `saida/Toldot_Yaakov_Yosef/` (um JSON por
+seção, com o hebraico, as fontes e as traduções feitas até agora).
 
 ## Instalar
 
@@ -28,8 +29,9 @@ ant auth login        # ou: export ANTHROPIC_API_KEY=...
 ## Usar
 
 ```bash
-# ver as seções do livro
+# ver as seções do livro / baixar o livro inteiro
 python -m chassidut secoes "Toldot Yaakov Yosef"
+python -m chassidut baixar "Toldot Yaakov Yosef"
 
 # traduzir agora (ex.: só os 10 primeiros parágrafos da Introdução) e gerar o HTML
 python -m chassidut traduzir "Toldot Yaakov Yosef, Introduction" --ate 10
